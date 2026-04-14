@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  fw-vnf:
+    build:
+      context: ./nfv/firewall
+    container_name: fw-vnf
+    network_mode: none
+    environment:
+      - LISTEN_PORT=8080
+      - FORWARD_TARGET=http://10.0.0.20:8081
+      - BLOCKED_IPS=10.0.0.3
+      - BLOCKED_PORTS=23,445
+      - FIREWALL_LOG=/logs/firewall_events.jsonl
+    volumes:
+      - ./logs:/logs
+
+  lb-vnf:
+    build:
+      context: ./nfv/load_balancer
+    container_name: lb-vnf
+    network_mode: none
+    environment:
+      - LISTEN_PORT=8081
+      - BACKENDS=http://10.0.0.2:8000,http://10.0.0.30:9000
+      - LB_LOG=/logs/lb_events.jsonl
+    volumes:
+      - ./logs:/logs
+
+  honeypot-vnf:
+    build:
+      context: ./nfv/honeypot
+    container_name: honeypot-vnf
+    network_mode: none
+    environment:
+      - HONEYPOT_LOG=/logs/honeypot_events.jsonl
+    volumes:
+      - ./logs:/logs

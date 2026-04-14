@@ -1,0 +1,22 @@
+/app/controller/launch_ryu.py:8: EventletDeprecationWarning: 
+Eventlet is deprecated. It is currently being maintained in bugfix mode, and
+we strongly recommend against using it for new projects.
+
+If you are already using Eventlet, we recommend migrating to a different
+framework.  For more detail see
+https://eventlet.readthedocs.io/en/latest/asyncio/migration.html
+
+  import eventlet.wsgi
+1 RLock(s) were not greened, to fix this error make sure you run eventlet.monkey_patch() before importing any other modules.
+loading app /app/controller/ryu_app.py
+loading app ryu.controller.ofp_handler
+loading app ryu.app.ofctl_rest
+loading app ryu.controller.ofp_handler
+instantiating app None of DPSet
+creating context dpset
+creating context wsgi
+instantiating app /app/controller/ryu_app.py of NFVSDNController
+NFV + SDN controller initialized
+instantiating app ryu.controller.ofp_handler of OFPHandler
+instantiating app ryu.app.ofctl_rest of RestStatsApi
+(1) wsgi starting up on http://0.0.0.0:8080

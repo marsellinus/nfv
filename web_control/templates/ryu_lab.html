@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ryu Lab Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/ryu_lab.css') }}">
+</head>
+<body>
+  <main class="lab-page">
+    <nav class="top-nav">
+      <a href="/" class="brand">NFV-SDN Portal</a>
+      <div class="nav-links">
+        <a href="/">Overview</a>
+        <a class="active" href="/ryu-lab">Ryu Lab</a>
+        <a href="/vnf-lab">VNF Lab</a>
+        <a href="/security-lab">Security Lab</a>
+      </div>
+    </nav>
+
+    <header class="lab-hero">
+      <div>
+        <p class="eyebrow">Ryu Controller Playground</p>
+        <h1>Ryu Lab Console</h1>
+        <p>Halaman khusus untuk melihat topology SDN dan mengendalikan 1 VNF simulator.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="refreshLabBtn" class="btn">Refresh</button>
+        <button id="autoLabBtn" class="btn btn-accent">Auto: ON</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <article><p>Controller</p><h3 id="kpiController">unknown</h3></article>
+      <article><p>Simulator Mode</p><h3 id="kpiMode">idle</h3></article>
+      <article><p>Traffic (pps)</p><h3 id="kpiTraffic">0</h3></article>
+      <article><p>Security Alerts</p><h3 id="kpiAlerts">0</h3></article>
+    </section>
+
+    <section class="grid">
+      <section class="panel topology-panel">
+        <div class="panel-head">
+          <h2>Topology View</h2>
+          <span id="syncInfo">sync: -</span>
+        </div>
+        <svg id="topologySvg" viewBox="0 0 820 320" role="img" aria-label="Topology diagram"></svg>
+      </section>
+
+      <section class="panel controls-panel">
+        <h2>Ryu Controller Controls</h2>
+        <div class="button-grid">
+          <button class="btn" data-ryu-action="controller_start_docker">Start Docker Controller</button>
+          <button class="btn" data-ryu-action="controller_start_local">Start Local Controller</button>
+          <button class="btn btn-danger" data-ryu-action="controller_stop">Stop Controller</button>
+        </div>
+        <pre id="ryuActionOutput" class="terminal">No action yet.</pre>
+      </section>
+
+      <section class="panel simulator-panel">
+        <h2>1 VNF Simulator</h2>
+        <div class="button-grid">
+          <button class="btn" data-sim-action="start">Start Simulator</button>
+          <button class="btn" data-sim-action="stop">Stop Simulator</button>
+          <button class="btn" data-sim-action="normal">Generate Normal Traffic</button>
+          <button class="btn btn-warning" data-sim-action="attack">Simulate Attack</button>
+          <button class="btn btn-danger" data-sim-action="reset">Reset Metrics</button>
+        </div>
+
+        <div class="sim-metrics">
+          <p>Allowed: <strong id="simAllowed">0</strong></p>
+          <p>Blocked: <strong id="simBlocked">0</strong></p>
+          <p>Updated: <strong id="simUpdated">-</strong></p>
+        </div>
+      </section>
+
+      <section class="panel logs-panel">
+        <div class="panel-head">
+          <h2>Lab Logs</h2>
+          <select id="labLogSelect">
+            <option value="controller">controller_events</option>
+            <option value="firewall">firewall_events</option>
+            <option value="honeypot">honeypot_events</option>
+            <option value="ryu">ryu.log</option>
+          </select>
+        </div>
+        <pre id="labLogOutput" class="terminal terminal-tall">Loading logs...</pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/ryu_lab.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VNF Operations Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lab_pages.css') }}">
+</head>
+<body>
+  <main class="page">
+    <nav class="top-nav">
+      <a href="/" class="brand">NFV-SDN Portal</a>
+      <div class="nav-links">
+        <a href="/">Overview</a>
+        <a href="/ryu-lab">Ryu Lab</a>
+        <a class="active" href="/vnf-lab">VNF Lab</a>
+        <a href="/security-lab">Security Lab</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">VNF Operations</p>
+        <h1>VNF Lab</h1>
+        <p>Kelola firewall, load balancer, honeypot, dan controller dari satu halaman operasi.</p>
+      </div>
+      <button id="refreshBtn" class="btn">Refresh</button>
+    </header>
+
+    <section class="kpi-grid">
+      <article><p>Running Services</p><h3 id="kpiRunning">0/4</h3></article>
+      <article><p>Controller</p><h3 id="kpiController">unknown</h3></article>
+      <article><p>FW Events</p><h3 id="kpiFw">0</h3></article>
+      <article><p>LB Events</p><h3 id="kpiLb">0</h3></article>
+    </section>
+
+    <section class="grid">
+      <section class="panel">
+        <h2>Service Status</h2>
+        <div id="serviceCards" class="cards"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Operations</h2>
+        <div class="btn-grid">
+          <button class="btn" data-action="vnf_up">Start VNF Stack</button>
+          <button class="btn" data-action="vnf_down">Stop VNF Stack</button>
+          <button class="btn" data-action="controller_start_docker">Start Controller (Docker)</button>
+          <button class="btn" data-action="controller_start_local">Start Controller (Local)</button>
+          <button class="btn btn-danger" data-action="controller_stop">Stop Controller</button>
+        </div>
+        <pre id="actionOutput" class="terminal">No action yet.</pre>
+      </section>
+
+      <section class="panel full">
+        <h2>User Access Control</h2>
+        <p class="panel-sub">Pilih user/IP lalu atur akses di layer Ryu dan VNF firewall.</p>
+        <div class="access-controls">
+          <select id="userSelect"></select>
+          <button id="ryuAllowBtn" class="btn">Allow on Ryu</button>
+          <button id="ryuDenyBtn" class="btn btn-danger">Deny on Ryu</button>
+          <button id="vnfAllowBtn" class="btn">Allow on VNF</button>
+          <button id="vnfDenyBtn" class="btn btn-danger">Deny on VNF</button>
+        </div>
+        <div class="policy-grid">
+          <article class="card">
+            <h3>Ryu Denied IPs</h3>
+            <p id="ryuPolicy">-</p>
+          </article>
+          <article class="card">
+            <h3>VNF Blocked IPs</h3>
+            <p id="vnfPolicy">-</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel full">
+        <div class="panel-head">
+          <h2>Runtime Logs</h2>
+          <select id="logSelect">
+            <option value="firewall">firewall_events</option>
+            <option value="lb">lb_events</option>
+            <option value="controller">controller_events</option>
+            <option value="ryu">ryu.log</option>
+          </select>
+        </div>
+        <pre id="logOutput" class="terminal tall">Loading...</pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/vnf_lab.js') }}"></script>
+</body>
+</html>

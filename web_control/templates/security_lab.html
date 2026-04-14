@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Forensics Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/lab_pages.css') }}">
+</head>
+<body>
+  <main class="page">
+    <nav class="top-nav">
+      <a href="/" class="brand">NFV-SDN Portal</a>
+      <div class="nav-links">
+        <a href="/">Overview</a>
+        <a href="/ryu-lab">Ryu Lab</a>
+        <a href="/vnf-lab">VNF Lab</a>
+        <a class="active" href="/security-lab">Security Lab</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Security Forensics</p>
+        <h1>Security Lab</h1>
+        <p>Pantau deteksi DDoS, redirect honeypot, dan event anomali secara terpusat.</p>
+      </div>
+      <button id="refreshBtn" class="btn">Refresh</button>
+    </header>
+
+    <section class="kpi-grid">
+      <article><p>DDoS Detected</p><h3 id="kpiDdos">0</h3></article>
+      <article><p>Honeypot Captured</p><h3 id="kpiHoneypot">0</h3></article>
+      <article><p>Firewall Blocked</p><h3 id="kpiBlocked">0</h3></article>
+      <article><p>Last Sync</p><h3 id="kpiSync">-</h3></article>
+    </section>
+
+    <section class="grid">
+      <section class="panel">
+        <h2>Security Summary</h2>
+        <div id="summaryCards" class="cards"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Simulator Actions</h2>
+        <div class="btn-grid">
+          <button class="btn" data-sim-action="normal">Generate Normal Traffic</button>
+          <button class="btn btn-warning" data-sim-action="attack">Simulate Attack</button>
+          <button class="btn" data-sim-action="start">Start Simulator</button>
+          <button class="btn" data-sim-action="stop">Stop Simulator</button>
+          <button class="btn btn-danger" data-sim-action="reset">Reset Simulator Metrics</button>
+        </div>
+        <pre id="actionOutput" class="terminal">No action yet.</pre>
+      </section>
+
+      <section class="panel full">
+        <div class="panel-head">
+          <h2>Forensics Logs</h2>
+          <select id="logSelect">
+            <option value="controller">controller_events</option>
+            <option value="honeypot">honeypot_events</option>
+            <option value="firewall">firewall_events</option>
+          </select>
+        </div>
+        <pre id="logOutput" class="terminal tall">Loading...</pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/security_lab.js') }}"></script>
+</body>
+</html>

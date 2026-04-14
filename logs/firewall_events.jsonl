@@ -1,0 +1,7 @@
+{"ts": "2026-04-13T23:32:53.103839+00:00", "event": "sim_vnf_started", "payload": {"name": "sim-firewall-vnf"}}
+{"ts": "2026-04-13T23:46:14.746709+00:00", "event": "sim_normal_traffic", "payload": {"pps": 18}}
+{"ts": "2026-04-13T23:46:18.681907+00:00", "event": "sim_vnf_started", "payload": {"name": "sim-firewall-vnf"}}
+{"ts": "2026-04-13T23:48:00.733635+00:00", "event": "sim_normal_traffic", "payload": {"pps": 30}}
+{"ts": "2026-04-13T23:48:04.434186+00:00", "event": "sim_vnf_started", "payload": {"name": "sim-firewall-vnf"}}
+{"ts": "2026-04-13T23:54:39.948992+00:00", "event": "allowed", "payload": {"src_ip": "127.0.0.1", "path": "admin/block_ip", "status": 501}}
+{"ts": "2026-04-13T23:54:40.027279+00:00", "event": "manual_access_policy", "payload": {"layer": "vnf", "action": "deny", "ip": "10.0.0.3"}}

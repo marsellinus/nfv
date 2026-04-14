@@ -1,0 +1,6 @@
+{
+  "ryu_denied_ips": [],
+  "vnf_blocked_ips": [
+    "10.0.0.3"
+  ]
+}

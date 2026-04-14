@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NFV SDN Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="page">
+    <nav class="top-nav">
+      <a href="/" class="brand">NFV-SDN Portal</a>
+      <div class="nav-links">
+        <a class="active" href="/">Overview</a>
+        <a href="/ryu-lab">Ryu Lab</a>
+        <a href="/vnf-lab">VNF Lab</a>
+        <a href="/security-lab">Security Lab</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">NFV + SDN Lab</p>
+        <h1>Control Center</h1>
+        <p class="subtitle">Observability dan operasi controller, VNFs, serta forensic logs dalam satu dashboard.</p>
+      </div>
+      <div class="hero-meta">
+        <p class="updated">Page init: {{ updated_at }}</p>
+        <div class="hero-actions">
+          <button id="refreshBtn" class="btn btn-ghost">Refresh</button>
+          <button id="autoRefreshBtn" class="btn btn-accent">Auto: ON</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpi-strip" id="kpiStrip">
+      <article class="kpi">
+        <p>Services Up</p>
+        <h3 id="kpiServicesUp">0/4</h3>
+      </article>
+      <article class="kpi">
+        <p>Recent Alerts</p>
+        <h3 id="kpiAlerts">0</h3>
+      </article>
+      <article class="kpi">
+        <p>Active Log Source</p>
+        <h3 id="kpiLogSource">controller</h3>
+      </article>
+      <article class="kpi">
+        <p>Last Sync</p>
+        <h3 id="kpiLastSync">-</h3>
+      </article>
+    </section>
+
+    <section class="main-grid">
+      <div class="stack-left">
+        <section class="panel status-panel">
+          <div class="panel-title-row">
+            <h2>System Status</h2>
+            <span class="panel-note">Live health of controller and VNFs</span>
+          </div>
+          <div id="statusCards" class="cards"></div>
+        </section>
+
+        <section class="panel control-panel">
+          <div class="panel-title-row">
+            <h2>Runtime Controls</h2>
+            <span class="panel-note">One-click orchestration actions</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn" data-action="vnf_up">Start VNF Stack</button>
+            <button class="btn" data-action="vnf_down">Stop VNF Stack</button>
+            <button class="btn" data-action="controller_start_docker">Start Controller (Docker)</button>
+            <button class="btn" data-action="controller_start_local">Start Controller (Local)</button>
+            <button class="btn" data-action="controller_stop">Stop Controller</button>
+            <button id="clearLogsBtn" class="btn btn-danger">Clear Logs</button>
+          </div>
+          <pre id="actionOutput" class="terminal">No action yet.</pre>
+        </section>
+      </div>
+
+      <div class="stack-right">
+        <section class="panel event-panel">
+          <div class="panel-title-row">
+            <h2>Event Summary</h2>
+            <span class="panel-note">Recent 250 records per stream</span>
+          </div>
+          <div id="eventSummary" class="event-grid"></div>
+        </section>
+
+        <section class="panel logs-panel">
+          <div class="panel-title-row">
+            <h2>Live Logs</h2>
+            <div class="log-controls">
+              <select id="logSelect">
+                <option value="controller">controller_events</option>
+                <option value="firewall">firewall_events</option>
+                <option value="lb">lb_events</option>
+                <option value="honeypot">honeypot_events</option>
+                <option value="ryu">ryu.log</option>
+              </select>
+              <input id="logFilter" type="text" placeholder="Filter text...">
+            </div>
+          </div>
+          <pre id="logOutput" class="terminal terminal-lg">Loading logs...</pre>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
